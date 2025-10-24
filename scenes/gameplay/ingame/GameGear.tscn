@@ -1,6 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://c6s7c3t16n5ga"]
+[gd_scene load_steps=3 format=3 uid="uid://cag10j0j1m0g6"]
 
-[ext_resource type="Texture2D" uid="uid://s2yvbi6ulmeu" path="res://scenes/gameplay/ingame/tempFrame.png" id="1_vqoqy"]
+[ext_resource type="Texture2D" uid="uid://s2yvbi6ulmeu" path="res://scenes/gameplay/ingame/tempFrame.png" id="1_ff1ff"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m3p2e"]
 
 [node name="GameGear" type="Control"]
 layout_mode = 3
@@ -9,17 +11,16 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 
-[node name="GearBackground" type="TextureRect" parent="."]
+[node name="GearBG" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_vqoqy")
-expand_mode = 3
+texture = ExtResource("1_ff1ff")
+expand_mode = 1
 stretch_mode = 5
 
 [node name="LaneContainer" type="Control" parent="."]
@@ -29,88 +30,39 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 
-[node name="SideLaneL" type="Control" parent="LaneContainer"]
-unique_name_in_owner = true
+[node name="SIDE_L" type="Marker2D" parent="LaneContainer"]
+position = Vector2(170, 0)
+
+[node name="MID_1" type="Marker2D" parent="LaneContainer"]
+position = Vector2(308, 0)
+
+[node name="MID_2" type="Marker2D" parent="LaneContainer"]
+position = Vector2(445, 0)
+
+[node name="MID_3" type="Marker2D" parent="LaneContainer"]
+position = Vector2(540, 0)
+
+[node name="MID_4" type="Marker2D" parent="LaneContainer"]
+position = Vector2(635, 0)
+
+[node name="MID_5" type="Marker2D" parent="LaneContainer"]
+position = Vector2(772, 0)
+
+[node name="SIDE_R" type="Marker2D" parent="LaneContainer"]
+position = Vector2(910, 0)
+
+[node name="JudgementLine" type="Panel" parent="."]
 layout_mode = 1
-anchors_preset = 12
+anchors_preset = 7
+anchor_left = 0.5
 anchor_top = 1.0
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
-offset_top = -1080.0
+offset_left = -576.0
+offset_top = -204.0
+offset_right = 576.0
+offset_bottom = -194.0
 grow_horizontal = 2
 grow_vertical = 0
-mouse_filter = 2
-
-[node name="MidLane1" type="Control" parent="LaneContainer"]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -1080.0
-grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 2
-
-[node name="MidLane2" type="Control" parent="LaneContainer"]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -1080.0
-grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 2
-
-[node name="MidLane3" type="Control" parent="LaneContainer"]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -1080.0
-grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 2
-
-[node name="MidLane4" type="Control" parent="LaneContainer"]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -1080.0
-grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 2
-
-[node name="MidLane5" type="Control" parent="LaneContainer"]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -1080.0
-grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 2
-
-[node name="SideLaneR" type="Control" parent="LaneContainer"]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -1080.0
-grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_m3p2e")

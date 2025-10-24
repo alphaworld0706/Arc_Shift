@@ -25,6 +25,7 @@ ProfileData="*res://globals/ProfileData.gd"
 UserSettings="*res://globals/UserSettings.gd"
 GameplayData="*res://globals/GameplayData.gd"
 TextureLoader="*res://globals/TextureLoader.gd"
+GlobalEnums="*res://globals/GlobalEnums.gd"
 
 [game]
 

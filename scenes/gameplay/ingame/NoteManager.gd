@@ -1,141 +1,144 @@
 extends Node
 
-# ParsedNote, NoteType, Lane은 이제 note_data.gd에 전역으로 정의됨
+# Note: 이 스크립트는 더 이상 'class_name'을 사용하지 않습니다.
+# 모든 노트 데이터는 Dictionary로 처리됩니다.
 
-# 파싱된 노트들이 저장될 배열
-var parsed_note_list: Array[ParsedNote] = []
+# 파싱된 노트 데이터가 저장될 배열
+var parsed_note_list: Array[Dictionary] = []
 
-var bpm: float = 100.0
-var offset_ms: float = 0.0
-
-# ingame.gd가 호출할 메인 파싱 함수
+# 채보 JSON 데이터를 받아 파싱하는 메인 함수
 func parse_chart(chart_data: Dictionary):
 	parsed_note_list.clear()
 
-	# 1. 기본 정보 로드
-	bpm = chart_data.get("bpm", 100.0)
-	offset_ms = chart_data.get("offset", 0.0)
-	
-	var chart = chart_data.charts[0]
-	var beatrice_notes = chart.notes
-	var beatrice_links = chart.links
-
-	# 2. 빠른 조회를 위해 노트를 UUID 맵에 저장
-	var uuid_to_note_map = {}
-	for note_data in beatrice_notes:
-		uuid_to_note_map[note_data.uuid] = note_data
-
-	# 3. 링크의 일부가 된 노트들을 추적 (중복 생성 방지)
-	var processed_uuids = {}
-
-	# 4. 링크 처리 (롱노트 / 스와이프 노트)
-	for link_data in beatrice_links:
-		var start_note_data = link_data.startNote
-		var end_note_data = link_data.endNote
-
-		# 링크의 시작점과 끝점을 processed_uuids에 등록
-		processed_uuids[start_note_data.uuid] = true
-		processed_uuids[end_note_data.uuid] = true
-
-		var start_lane_7 = _map_lane(start_note_data.lane)
-		var end_lane_7 = _map_lane(end_note_data.lane)
-		
-		if start_lane_7 == end_lane_7:
-			# 롱노트 (레인이 같음)
-			_create_long_note(start_note_data, end_note_data, start_lane_7, link_data.get("tick_count", 2))
-		else:
-			# 스와이프 노트 (레인이 다름)
-			_create_swipe_notes(start_note_data, end_note_data, start_lane_7, end_lane_7)
-
-	# 5. 링크되지 않은 노트 처리 (단타 노트)
-	for note_data in beatrice_notes:
-		if not processed_uuids.has(note_data.uuid):
-			_create_tap_note(note_data)
-	
-	# (디버그) 파싱된 노트 수 출력
-	print("[NoteManager] Chart parsing complete. Total notes generated: %d" % parsed_note_list.size())
-
-
-# 단타 노트를 생성하고 리스트에 추가
-func _create_tap_note(note_data):
-	var note = ParsedNote.new() # 전역 클래스 ParsedNote 사용
-	note.time_ms = note_data.songPos + offset_ms
-	note.lane = _map_lane(note_data.lane)
-	note.note_type = ParsedNote.NoteType.TAP # [수정] 전역 열거형 참조
-	parsed_note_list.push_back(note)
-
-
-# 롱노트를 생성하고 리스트에 추가
-func _create_long_note(start_note_data, end_note_data, lane_7, tick_count):
-	var note = ParsedNote.new()
-	note.time_ms = start_note_data.songPos + offset_ms
-	note.lane = lane_7
-	note.note_type = ParsedNote.NoteType.LONG # [수정] 전역 열거형 참조
-	note.duration_ms = end_note_data.songPos - start_note_data.songPos
-	note.tick_count = tick_count
-	parsed_note_list.push_back(note)
-
-
-# 스와이프 노트 (시작 + 중간 + 끝)를 생성하고 리스트에 추가
-func _create_swipe_notes(start_note_data, end_note_data, start_lane_7, end_lane_7):
-	var start_time_ms = start_note_data.songPos + offset_ms
-	var end_time_ms = end_note_data.songPos + offset_ms
-	
-	var lane_diff = end_lane_7 - start_lane_7
-	var time_diff_ms = end_time_ms - start_time_ms
-	
-	# 레인 이동 방향 (1 또는 -1)
-	var step = 1 if lane_diff > 0 else -1
-	# 총 이동할 레인 수 (예: 3)
-	var total_steps = abs(lane_diff)
-	
-	# 스텝이 0이면(버그 방지), 바로 끝 노트만 생성
-	if total_steps == 0:
-		var err_note = ParsedNote.new()
-		err_note.time_ms = end_time_ms
-		err_note.lane = end_lane_7
-		err_note.note_type = ParsedNote.NoteType.SWIPE
-		err_note.duration_ms = time_diff_ms
-		err_note.end_lane = end_lane_7
-		parsed_note_list.push_back(err_note)
+	var charts = chart_data.get("charts", [])
+	if charts.is_empty():
+		printerr("[NoteManager] 'charts' 배열이 비어있거나 없습니다.")
 		return
 
-	# 1칸 이동당 걸리는 시간 (예: 200ms)
-	var time_per_step = time_diff_ms / total_steps
+	# 첫 번째 차트만 사용 (Beatrice 기본 구조)
+	var chart = charts[0]
 
-	# 시작 노트와 중간 노트들 생성
-	for i in range(total_steps):
-		var note = ParsedNote.new()
-		note.time_ms = start_time_ms + (time_per_step * i)
-		note.lane = start_lane_7 + (step * i)
-		note.note_type = ParsedNote.NoteType.SWIPE
-		
-		# 스와이프 뭉치를 식별하기 위해 추가 정보 저장
-		note.duration_ms = time_diff_ms # 뭉치의 총 시간
-		note.end_lane = end_lane_7       # 뭉치의 최종 목적지
-		
-		parsed_note_list.push_back(note)
-	
-	# 마지막 노트 생성
-	var end_note = ParsedNote.new()
-	end_note.time_ms = end_time_ms
-	end_note.lane = end_lane_7
-	end_note.note_type = ParsedNote.NoteType.SWIPE
-	end_note.duration_ms = time_diff_ms
-	end_note.end_lane = end_lane_7
-	parsed_note_list.push_back(end_note)
+	# 1. 단타 노트 처리
+	var notes = chart.get("notes", [])
+	for note in notes:
+		var parsed_note = _create_parsed_note(note)
+		# [FIX] null 대신 빈 Dictionary를 반환하므로, is_empty()로 체크
+		if not parsed_note.is_empty():
+			parsed_note_list.push_back(parsed_note)
+
+	# 2. 연결 노트 (롱노트/스와이프) 처리
+	var links = chart.get("links", [])
+	for link in links:
+		# 연결 정보에서 startNote와 endNote의 lane 값을 직접 비교
+		var start_note_data = link.get("startNote")
+		var end_note_data = link.get("endNote")
+
+		if start_note_data == null or end_note_data == null:
+			printerr("[NoteManager] 'link' 객체에 startNote/endNote가 없습니다.")
+			continue
+
+		var start_lane_raw = start_note_data.get("lane")
+		var end_lane_raw = end_note_data.get("lane")
+
+		# beatrice_lane을 7-lane enum으로 변환 (GlobalEnums 사용)
+		var start_lane_enum = _map_beatrice_lane_to_7(start_lane_raw)
+		var end_lane_enum = _map_beatrice_lane_to_7(end_lane_raw)
+
+		# GlobalEnums.Lane.MID_3은 유효하지만, 매핑 실패 시 -1 반환하도록 수정
+		if start_lane_enum == -1 or end_lane_enum == -1:
+			printerr("[NoteManager] 유효하지 않은 lane 값으로 link를 건너뜁니다: ", start_lane_raw, " 또는 ", end_lane_raw)
+			continue
+
+		var start_time_ms = float(start_note_data.get("songPos", 0.0))
+		var end_time_ms = float(end_note_data.get("songPos", 0.0))
+		var duration_ms = end_time_ms - start_time_ms
+
+		if duration_ms <= 0:
+			printerr("[NoteManager] 유효하지 않은 롱노트/스와이프 지속 시간입니다 (<= 0).")
+			continue
+
+		var note_dict = {
+			"time_ms": start_time_ms,
+			"lane": start_lane_enum, # GlobalEnums.Lane 값 (정수)
+			"duration_ms": duration_ms,
+		}
+
+		# 레인이 같으면 롱노트, 다르면 스와이프 노트로 자동 판별
+		if start_lane_enum == end_lane_enum:
+			note_dict["note_type"] = GlobalEnums.NoteType.LONG
+			# 수동으로 추가한 tick_count 값을 읽어옴
+			note_dict["tick_count"] = int(link.get("tick_count", 1)) # 기본값 1
+			note_dict["end_lane"] = start_lane_enum # GlobalEnums.Lane 값 (정수)
+		else:
+			note_dict["note_type"] = GlobalEnums.NoteType.SWIPE
+			note_dict["tick_count"] = 0 # 스와이프는 틱 카운트 사용 안 함
+			note_dict["end_lane"] = end_lane_enum # GlobalEnums.Lane 값 (정수)
+
+			# 스와이프 노트의 중간 노드를 생성
+			_create_swipe_mid_notes(note_dict)
+
+		parsed_note_list.push_back(note_dict)
 
 
-# Beatrice 12-line을 7-lane으로 매핑
-func _map_lane(beatrice_lane: int) -> ParsedNote.Lane: # [수정] 반환 타입
+# 단타 노트(Dictionary) 생성
+func _create_parsed_note(note_data: Dictionary) -> Dictionary:
+	var lane_raw = note_data.get("lane")
+	var lane_enum = _map_beatrice_lane_to_7(lane_raw)
+
+	# [FIX] 매핑 실패 시 null 대신 빈 Dictionary 반환
+	if lane_enum == -1:
+		printerr("[NoteManager] 유효하지 않은 lane 값으로 노트를 건너뜁니다: ", lane_raw)
+		return {} # 빈 Dictionary 반환
+
+	return {
+		"time_ms": float(note_data.get("songPos", 0.0)),
+		"lane": lane_enum, # GlobalEnums.Lane 값 (정수)
+		"note_type": GlobalEnums.NoteType.TAP,
+		"duration_ms": 0.0,
+		"tick_count": 0,
+		"end_lane": lane_enum # GlobalEnums.Lane 값 (정수)
+	}
+
+
+# 스와이프 노트의 중간 노드들을 생성 (기획 15번, 1:1 연결 한계 극복)
+func _create_swipe_mid_notes(swipe_note_dict: Dictionary):
+	var start_lane = swipe_note_dict.lane # GlobalEnums.Lane 값 (정수)
+	var end_lane = swipe_note_dict.end_lane # GlobalEnums.Lane 값 (정수)
+	var start_time = swipe_note_dict.time_ms
+	var duration = swipe_note_dict.duration_ms
+
+	var lane_diff = end_lane - start_lane # 정수 간의 차이
+	var steps = abs(lane_diff)
+
+	if steps <= 1: # 바로 옆 레인으로 가는 경우는 중간 노트 없음
+		return
+
+	var time_step = duration / steps
+	var lane_direction = 1 if lane_diff > 0 else -1
+
+	for i in range(1, steps):
+		var mid_note_dict = {
+			"time_ms": start_time + (time_step * i),
+			"lane": start_lane + (lane_direction * i), # GlobalEnums.Lane 값 (정수)
+			"note_type": GlobalEnums.NoteType.SWIPE, # 중간 노트도 스와이프 타입
+			"duration_ms": 0.0,
+			"tick_count": 0,
+			"end_lane": end_lane # GlobalEnums.Lane 값 (정수)
+		}
+		parsed_note_list.push_back(mid_note_dict)
+
+
+# Beatrice 12-line -> 7-Lane 매핑 (기획 4번)
+# [FIX] 반환 타입을 int로 변경하고, 실패 시 -1 반환
+func _map_beatrice_lane_to_7(beatrice_lane: int) -> int:
 	match beatrice_lane:
-		1:  return ParsedNote.Lane.SIDE_L
-		2, 3: return ParsedNote.Lane.MID_1
-		4, 5: return ParsedNote.Lane.MID_2
-		6, 7: return ParsedNote.Lane.MID_3
-		8, 9: return ParsedNote.Lane.MID_4
-		10, 11: return ParsedNote.Lane.MID_5
-		12: return ParsedNote.Lane.SIDE_R
+		1: return GlobalEnums.Lane.SIDE_L
+		2, 3: return GlobalEnums.Lane.MID_1
+		4, 5: return GlobalEnums.Lane.MID_2
+		6, 7: return GlobalEnums.Lane.MID_3
+		8, 9: return GlobalEnums.Lane.MID_4
+		10, 11: return GlobalEnums.Lane.MID_5
+		12: return GlobalEnums.Lane.SIDE_R
 		_:
-			printerr("Unknown beatrice lane: %d" % beatrice_lane)
-			return ParsedNote.Lane.MID_3 # 기본값
+			printerr("[NoteManager] 알 수 없는 beatrice_lane 값입니다: ", beatrice_lane)
+			return -1 # 실패 시 -1 반환

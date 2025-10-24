@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://bys0bd7e8exmd"]
 
 [ext_resource type="Script" uid="uid://djgs8nvs4wxyu" path="res://scenes/gameplay/ingame/ingame.gd" id="1_3rmm3"]
-[ext_resource type="PackedScene" uid="uid://c6s7c3t16n5ga" path="res://scenes/gameplay/ingame/GameGear.tscn" id="2_f788r"]
+[ext_resource type="PackedScene" uid="uid://cag10j0j1m0g6" path="res://scenes/gameplay/ingame/GameGear.tscn" id="2_f788r"]
 [ext_resource type="Script" uid="uid://cb8k8exa2iihd" path="res://scenes/gameplay/ingame/NoteManager.gd" id="3_ucb7p"]
 
 [node name="Ingame" type="Control"]
