@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://c6sotw1gsw4kp"]
+
+[ext_resource type="Script" path="res://scenes/gameplay/ingame/LanePath.gd" id="1_ff1ff"]
+
+[node name="LanePath" type="Node2D"]
+script = ExtResource("1_ff1ff")
+top_width = 50.0
+judge_y = 880.0
+judge_width = 120.0
