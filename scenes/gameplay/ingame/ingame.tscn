@@ -32,6 +32,11 @@ grow_vertical = 2
 [node name="GameGear" parent="GameplayUI" instance=ExtResource("2_f788r")]
 layout_mode = 1
 
+[node name="JudgementLabel" type="Label" parent="GameplayUI"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
 [node name="PauseMenu" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 15
@@ -52,8 +57,3 @@ script = ExtResource("3_ucb7p")
 [node name="StartDelayTimer" type="Timer" parent="Timers"]
 
 [node name="ResultTimer" type="Timer" parent="Timers"]
-
-[node name="ColorRect" type="ColorRect" parent="."]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0

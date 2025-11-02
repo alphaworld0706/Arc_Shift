@@ -25,37 +25,44 @@ stretch_mode = 5
 [node name="RailContainer" type="Node" parent="."]
 
 [node name="Rail_0" parent="RailContainer" instance=ExtResource("2_abcde")]
-position = Vector2(486, 0)
-rotation = 0.610865
 judge_y = 1000.0
+draw_enabled = null
+draw_color = null
 
 [node name="Rail_1" parent="RailContainer" instance=ExtResource("2_abcde")]
-position = Vector2(619, 0)
-rotation = 0.523599
+position = Vector2(300, 0)
+draw_enabled = null
+draw_color = null
 
 [node name="Rail_2" parent="RailContainer" instance=ExtResource("2_abcde")]
-position = Vector2(764, 0)
-rotation = 0.349066
+position = Vector2(564, 0)
+draw_enabled = null
+draw_color = null
 
 [node name="Rail_3" parent="RailContainer" instance=ExtResource("2_abcde")]
-position = Vector2(902, 0)
-rotation = 0.0872665
+position = Vector2(828, 0)
+draw_enabled = null
+draw_color = null
 
 [node name="Rail_4" parent="RailContainer" instance=ExtResource("2_abcde")]
-position = Vector2(1039, 0)
-rotation = -0.0872665
+position = Vector2(1092, 0)
+draw_enabled = null
+draw_color = null
 
 [node name="Rail_5" parent="RailContainer" instance=ExtResource("2_abcde")]
-position = Vector2(1177, 0)
-rotation = -0.349066
+position = Vector2(1356, 0)
+draw_enabled = null
+draw_color = null
 
 [node name="Rail_6" parent="RailContainer" instance=ExtResource("2_abcde")]
-position = Vector2(1298, 0)
-rotation = -0.523599
+position = Vector2(1620, 0)
+draw_enabled = null
+draw_color = null
 
 [node name="Rail_7" parent="RailContainer" instance=ExtResource("2_abcde")]
-position = Vector2(1500, 0)
-rotation = -0.610865
+position = Vector2(1920, 0)
+draw_enabled = null
+draw_color = null
 
 [node name="JudgementLine" type="Panel" parent="."]
 layout_mode = 1
