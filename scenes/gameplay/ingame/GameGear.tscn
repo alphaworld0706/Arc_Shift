@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://cag10j0j1m0g6"]
+[gd_scene load_steps=3 format=3 uid="uid://cag10j0j1m0g6"]
 
-[ext_resource type="PackedScene" uid="uid://dvsnepvsnvhx5" path="res://scenes/gameplay/ingame/LanePath.tscn" id="1_abcde"]
+[ext_resource type="Texture2D" uid="uid://s2yvbi6ulmeu" path="res://scenes/gameplay/ingame/tempFrame.png" id="1_ff1ff"]
+[ext_resource type="PackedScene" uid="uid://c3l1o8exr8sqo" path="res://scenes/gameplay/ingame/Rail.tscn" id="2_abcde"]
 
 [node name="GameGear" type="Control"]
 layout_mode = 3
@@ -10,42 +11,51 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="LanePathsContainer" type="Node2D" parent="."]
-position = Vector2(565, 0)
+[node name="GearBG_Reference" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0.25)
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ff1ff")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="LanePath_L" parent="LanePathsContainer" instance=ExtResource("1_abcde")]
-position = Vector2(-370, 0)
-top_width = 60.0
-judge_width = 150.0
+[node name="RailContainer" type="Node" parent="."]
 
-[node name="LanePath_1" parent="LanePathsContainer" instance=ExtResource("1_abcde")]
-position = Vector2(-232, 0)
-top_width = 60.0
-judge_width = 140.0
+[node name="Rail_0" parent="RailContainer" instance=ExtResource("2_abcde")]
+position = Vector2(486, 0)
+rotation = 0.610865
+judge_y = 1000.0
 
-[node name="LanePath_2" parent="LanePathsContainer" instance=ExtResource("1_abcde")]
-position = Vector2(-95, 0)
-top_width = 60.0
-judge_width = 140.0
+[node name="Rail_1" parent="RailContainer" instance=ExtResource("2_abcde")]
+position = Vector2(619, 0)
+rotation = 0.523599
 
-[node name="LanePath_3" parent="LanePathsContainer" instance=ExtResource("1_abcde")]
-top_width = 60.0
-judge_width = 140.0
+[node name="Rail_2" parent="RailContainer" instance=ExtResource("2_abcde")]
+position = Vector2(764, 0)
+rotation = 0.349066
 
-[node name="LanePath_4" parent="LanePathsContainer" instance=ExtResource("1_abcde")]
-position = Vector2(95, 0)
-top_width = 60.0
-judge_width = 140.0
+[node name="Rail_3" parent="RailContainer" instance=ExtResource("2_abcde")]
+position = Vector2(902, 0)
+rotation = 0.0872665
 
-[node name="LanePath_5" parent="LanePathsContainer" instance=ExtResource("1_abcde")]
-position = Vector2(232, 0)
-top_width = 60.0
-judge_width = 140.0
+[node name="Rail_4" parent="RailContainer" instance=ExtResource("2_abcde")]
+position = Vector2(1039, 0)
+rotation = -0.0872665
 
-[node name="LanePath_R" parent="LanePathsContainer" instance=ExtResource("1_abcde")]
-position = Vector2(370, 0)
-top_width = 60.0
-judge_width = 150.0
+[node name="Rail_5" parent="RailContainer" instance=ExtResource("2_abcde")]
+position = Vector2(1177, 0)
+rotation = -0.349066
+
+[node name="Rail_6" parent="RailContainer" instance=ExtResource("2_abcde")]
+position = Vector2(1298, 0)
+rotation = -0.523599
+
+[node name="Rail_7" parent="RailContainer" instance=ExtResource("2_abcde")]
+position = Vector2(1500, 0)
+rotation = -0.610865
 
 [node name="JudgementLine" type="Panel" parent="."]
 layout_mode = 1
@@ -54,7 +64,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -601.0
-offset_right = 599.0
+offset_left = -960.0
+offset_top = -280.0
+offset_right = 960.0
+offset_bottom = -270.0
 grow_horizontal = 2
 grow_vertical = 0
