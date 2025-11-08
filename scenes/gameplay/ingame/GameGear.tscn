@@ -1,6 +1,5 @@
-[gd_scene load_steps=3 format=3 uid="uid://cag10j0j1m0g6"]
+[gd_scene load_steps=2 format=3 uid="uid://cag10j0j1m0g6"]
 
-[ext_resource type="Texture2D" uid="uid://s2yvbi6ulmeu" path="res://scenes/gameplay/ingame/tempFrame.png" id="1_ff1ff"]
 [ext_resource type="PackedScene" uid="uid://c3l1o8exr8sqo" path="res://scenes/gameplay/ingame/Rail.tscn" id="2_abcde"]
 
 [node name="GameGear" type="Control"]
@@ -11,58 +10,46 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="GearBG_Reference" type="TextureRect" parent="."]
-modulate = Color(1, 1, 1, 0.25)
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("1_ff1ff")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="RailContainer" type="Node" parent="."]
+[node name="RailContainer" type="Node2D" parent="."]
 
 [node name="Rail_0" parent="RailContainer" instance=ExtResource("2_abcde")]
-judge_y = 1000.0
-draw_enabled = null
-draw_color = null
+draw_enabled = true
+draw_color = Color(1, 1, 1, 0.5)
 
 [node name="Rail_1" parent="RailContainer" instance=ExtResource("2_abcde")]
 position = Vector2(300, 0)
-draw_enabled = null
-draw_color = null
+draw_enabled = true
+draw_color = Color(1, 1, 1, 0.5)
 
 [node name="Rail_2" parent="RailContainer" instance=ExtResource("2_abcde")]
 position = Vector2(564, 0)
-draw_enabled = null
-draw_color = null
+draw_enabled = true
+draw_color = Color(1, 1, 1, 0.5)
 
 [node name="Rail_3" parent="RailContainer" instance=ExtResource("2_abcde")]
 position = Vector2(828, 0)
-draw_enabled = null
-draw_color = null
+draw_enabled = true
+draw_color = Color(1, 1, 1, 0.5)
 
 [node name="Rail_4" parent="RailContainer" instance=ExtResource("2_abcde")]
 position = Vector2(1092, 0)
-draw_enabled = null
-draw_color = null
+draw_enabled = true
+draw_color = Color(1, 1, 1, 0.5)
 
 [node name="Rail_5" parent="RailContainer" instance=ExtResource("2_abcde")]
 position = Vector2(1356, 0)
-draw_enabled = null
-draw_color = null
+draw_enabled = true
+draw_color = Color(1, 1, 1, 0.5)
 
 [node name="Rail_6" parent="RailContainer" instance=ExtResource("2_abcde")]
 position = Vector2(1620, 0)
-draw_enabled = null
-draw_color = null
+draw_enabled = true
+draw_color = Color(1, 1, 1, 0.5)
 
 [node name="Rail_7" parent="RailContainer" instance=ExtResource("2_abcde")]
 position = Vector2(1920, 0)
-draw_enabled = null
-draw_color = null
+draw_enabled = true
+draw_color = Color(1, 1, 1, 0.5)
 
 [node name="JudgementLine" type="Panel" parent="."]
 layout_mode = 1

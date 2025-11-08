@@ -41,7 +41,7 @@ var parsed_note_list: Array[Dictionary] = []
 var note_object_scene = preload("res://scenes/gameplay/ingame/NoteObject.tscn")
 var rails: Array[Rail] = []
 
-# [NEW] GameGear의 역변환 행렬을 저장할 변수
+# GameGear의 역변환 행렬을 저장할 변수
 var game_gear_transform_inv: Transform2D
 
 #region Godot Lifecycle Functions
@@ -101,7 +101,7 @@ func _start_loading_process():
 		printerr("[ERROR] GameplayUI에 GameGear 씬이 인스턴스화되지 않았습니다.")
 		return
 
-	# [NEW] GameGear의 역변환 행렬을 계산하여 저장
+	# [FIX] GameGear의 역변환 행렬을 계산하여 저장
 	game_gear_transform_inv = game_gear_node.get_global_transform_with_canvas().affine_inverse()
 
 	var rail_container = game_gear_node.get_node_or_null("RailContainer")
@@ -208,7 +208,8 @@ func _transition_to_countdown():
 	else:
 		printerr("[ERROR] 음악 파일을 찾을 수 없습니다: ", audio_path)
 
-	start_delay_timer.start(2.0)
+	# [MODIFIED] 2번 문제: 대기 시간을 2초에서 3초로 늘림
+	start_delay_timer.start(3.0)
 	await start_delay_timer.timeout
 	_start_game()
 
@@ -259,7 +260,7 @@ func _update_gameplay(_delta):
 		
 		if rails.is_empty(): break 
 		
-		# [MODIFIED] to_local() 대신 미리 계산된 역변환 행렬 사용
+		# [FIX] to_local() 대신 미리 계산된 역변환 행렬 사용
 		var reference_rail = rails[0]
 		var local_top_y = (game_gear_transform_inv * Vector2(0, reference_rail.get_global_top_y())).y
 		var local_judge_y = (game_gear_transform_inv * Vector2(0, reference_rail.get_global_judge_y())).y
@@ -273,6 +274,7 @@ func _update_gameplay(_delta):
 		
 		var time_to_judge_ms = time_to_judge_sec * 1000.0
 		
+		# [FIX] 스폰 타이밍 계산
 		var spawn_time_ms = next_note_data.time_ms - time_to_judge_ms
 		
 		if current_song_time_ms >= spawn_time_ms:
@@ -329,6 +331,7 @@ func _spawn_note_object(note_data: Dictionary):
 
 	var note_obj = note_object_scene.instantiate() as NoteObject 
 	
+	# [FIX] init에 game_gear_node 전달
 	note_obj.init(note_data, left_rail, right_rail, note_speed_pixels_per_sec, game_gear_node)
 	
 	game_gear_node.add_child(note_obj)

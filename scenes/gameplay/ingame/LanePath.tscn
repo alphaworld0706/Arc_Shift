@@ -1,4 +1,4 @@
-[gd_scene load_steps=2 format=3 uid="uid://driu5snmtk62y"]
+[gd_scene load_steps=2 format=3 uid="uid://cq3e18u2as8ts"]
 
 [sub_resource type="GDScript" id="GDScript_gbvau"]
 script/source = "@tool # 에디터에서 레인을 시각적으로 그리기 위해 @tool을 사용합니다.
